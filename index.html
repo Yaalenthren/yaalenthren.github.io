@@ -1,27 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Yaalenthren Pathmanathan | Cloud &amp; DevOps Engineer</title>
-    <meta
-      name="description"
-      content="Cloud and DevOps engineer in Colombo. AWS infrastructure, Terraform and CI/CD with built-in security scanning."
-    />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #fff;
+        --bg: #f7f9ff;
         --card: #fff;
-        --ink: #0a0a0f;
-        --mute: #4b5263;
-        --line: #dfe4ef;
-        --blue: #1d4ed8;
-        --mint: #1d4ed8;
-        color-scheme: light;
+        --ink: #0b1020;
+        --mute: #52607a;
+        --line: #dbe3f5;
+        --blue: #1d5fe0;
+        --glow: #1d5fe022;
+      }
+      [data-theme="dark"] {
+        --bg: #050814;
+        --card: #0b1226;
+        --ink: #f1f5ff;
+        --mute: #9fabc6;
+        --line: #1c2a4d;
+        --blue: #4c8dff;
+        --glow: #2563eb40;
+        color-scheme: dark;
       }
       * {
         box-sizing: border-box;
@@ -30,828 +35,1098 @@
       }
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 72px;
       }
       body {
         background: var(--bg);
         color: var(--ink);
         font:
-          16px/1.65 "IBM Plex Sans",
+          15px/1.65 Inter,
           system-ui,
           sans-serif;
-      }
-      .w {
-        max-width: 1040px;
-        margin: auto;
-        padding: 0 24px;
+        transition:
+          background 0.4s,
+          color 0.4s;
       }
       a {
         color: var(--blue);
+        text-decoration: none;
       }
-      a:focus-visible {
-        outline: 3px solid var(--blue);
-        outline-offset: 3px;
+      ul {
+        list-style: none;
       }
-      h1,
-      h2,
-      h3,
-      .big {
-        font-family: "Bricolage Grotesque", system-ui, sans-serif;
-        line-height: 1.08;
-        letter-spacing: -0.02em;
+      .w {
+        max-width: 1120px;
+        margin: auto;
+        padding: 0 24px;
       }
       nav {
         position: sticky;
         top: 0;
-        background: var(--bg);
+        z-index: 9;
+        background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: blur(14px);
         border-bottom: 1px solid var(--line);
-        z-index: 5;
       }
-      nav .w {
+      .bar {
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        align-items: center;
         gap: 16px;
-        height: 64px;
+        height: 72px;
       }
-      nav b {
-        font:
-          800 1.15rem "Bricolage Grotesque",
-          sans-serif;
-      }
-      nav div {
-        display: flex;
-        gap: 24px;
-      }
-      nav a {
-        color: var(--mute);
-        text-decoration: none;
-        font-weight: 500;
-        font-size: 0.93rem;
-      }
-      nav a:hover {
+      .logo {
         color: var(--ink);
+        font-weight: 800;
+        font-size: 1.15rem;
       }
-      header {
-        padding: 72px 0;
+      .logo i {
+        color: var(--blue);
+        font-size: 1.9rem;
+        margin-right: 8px;
+        vertical-align: -3px;
+      }
+      .links {
+        display: flex;
+        gap: 30px;
+      }
+      .links a {
+        color: var(--mute);
+        padding: 4px 0;
+        border-bottom: 2px solid transparent;
+      }
+      .links a.on,
+      .links a:hover {
+        color: var(--blue);
+        border-color: var(--blue);
+      }
+      button {
+        font:
+          600 0.85rem Inter,
+          sans-serif;
+        background: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 9px 16px;
+        cursor: pointer;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 50%;
+        background: linear-gradient(
+          115deg,
+          transparent 35%,
+          var(--glow) 35% 52%,
+          transparent 52% 58%,
+          var(--glow) 58% 80%,
+          transparent 80%
+        );
+      }
+      .grid {
         display: grid;
-        grid-template-columns: 1fr 280px;
-        gap: 56px;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
         align-items: center;
+        position: relative;
+      }
+      .hero .grid {
+        min-height: 620px;
+      }
+      .hero .text {
+        padding: 48px 0;
       }
       h1 {
-        font-size: clamp(2.6rem, 7vw, 4.8rem);
-        font-weight: 800;
+        font-size: clamp(3rem, 7vw, 5rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
       }
-      .role {
-        font-size: 1.2rem;
-        font-weight: 600;
-        margin: 18px 0 10px;
+      h1 span {
+        color: var(--blue);
       }
-      .lead {
+      h1 small {
+        display: block;
+        font-size: 0.45em;
+        margin-top: 10px;
+      }
+      h2 {
+        font-size: clamp(1.7rem, 3vw, 2.2rem);
+        line-height: 1.2;
+        margin: 8px 0 14px;
+      }
+      .mute {
         color: var(--mute);
-        max-width: 54ch;
       }
-      .btns {
+      .verbs {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-top: 28px;
+        margin: 8px 0 14px;
+        font-weight: 500;
+      }
+      .verbs li + li::before {
+        content: "◆";
+        color: var(--blue);
+        font-size: 0.6rem;
+        margin-right: 12px;
       }
       .btn {
-        padding: 11px 22px;
-        border-radius: 8px;
-        border: 2px solid var(--blue);
-        text-decoration: none;
+        display: inline-block;
+        border: 1px solid var(--blue);
+        border-radius: 99px;
+        padding: 10px 24px;
         font-weight: 600;
+        margin: 20px 8px 0 0;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
       }
-      .btn.fill {
-        background: var(--blue);
-        color: var(--card);
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px var(--glow);
       }
-      .photo {
+      .fill {
+        background: #1d5fe0;
+        color: #fff;
+      }
+      .icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 32px;
+      }
+      .ic {
+        width: 34px;
+        height: 34px;
+      }
+      [data-theme="dark"] .mono {
+        filter: brightness(0) invert(1);
+      }
+      .visual {
+        position: relative;
+        align-self: end;
+        text-align: center;
+      }
+      .visual::before {
+        content: "DEVOPS";
+        position: absolute;
+        top: 18%;
+        left: 50%;
+        translate: -50%;
+        font-size: clamp(4rem, 11vw, 9rem);
+        font-weight: 800;
+        color: transparent;
+        -webkit-text-stroke: 2px var(--glow);
+      }
+      .visual img {
+        position: relative;
+        display: block;
         width: 100%;
-        aspect-ratio: 1;
+        max-width: 480px;
+        margin: auto;
+        aspect-ratio: 4/5;
         object-fit: cover;
-        object-position: top;
-        border-radius: 16px;
-        background: var(--line);
+        mask: radial-gradient(
+          ellipse 70% 85% at 50% 60%,
+          #000 62%,
+          transparent 100%
+        );
+      }
+      .place {
+        position: absolute;
+        right: 0;
+        bottom: 32px;
+        text-align: left;
+        animation: float 5s ease-in-out infinite;
+      }
+      @keyframes float {
+        50% {
+          translate: 0 -10px;
+        }
       }
       section {
-        padding: 72px 0;
-        border-top: 1px solid var(--line);
-      }
-      h2 {
-        font-size: clamp(1.8rem, 4vw, 2.6rem);
-        margin-bottom: 28px;
-      }
-      h3 {
-        font-size: 1.3rem;
-        margin-bottom: 8px;
-      }
-      .case {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: clamp(22px, 4vw, 44px);
-      }
-      .flow {
-        display: grid;
-        grid-template-columns: 1fr 80px 1fr;
-        align-items: center;
-        margin: 28px 0;
-      }
-      .node {
-        border: 2px solid var(--line);
-        border-radius: 14px;
-        padding: 20px;
-      }
-      .node.new {
-        border-color: var(--mint);
-      }
-      .node span {
-        color: var(--mute);
-        display: block;
-      }
-      .big {
-        font-size: clamp(2.4rem, 7vw, 4rem);
-        font-weight: 800;
-        display: block;
-      }
-      .new .big {
-        color: var(--mint);
-      }
-      .pipe {
-        height: 3px;
-        background: repeating-linear-gradient(
-          90deg,
-          var(--mint) 0 10px,
-          transparent 10px 18px
-        );
-        animation: f 0.8s linear infinite;
-      }
-      @keyframes f {
-        to {
-          background-position: 18px 0;
-        }
-      }
-      ul {
-        padding-left: 20px;
-      }
-      li {
-        margin-bottom: 8px;
-      }
-      li::marker {
-        color: var(--mint);
-      }
-      .cols {
-        columns: 2;
-        column-gap: 48px;
-      }
-      .cols li {
-        break-inside: avoid;
-      }
-      .two {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-      }
-      .two article {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 28px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .two a {
-        margin-top: auto;
-        font-weight: 600;
-      }
-      .tools {
-        color: var(--mute);
-        font-size: 0.9rem;
-      }
-      dl div {
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        gap: 20px;
-        padding: 16px 0;
+        padding: 64px 0;
         border-bottom: 1px solid var(--line);
       }
-      dt {
+      .card,
+      .place,
+      .tiles li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .place {
+        padding: 12px 20px;
+      }
+      .card {
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 34px var(--glow);
+      }
+      .eye {
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .eye::before {
+        content: "";
+        display: inline-block;
+        width: 24px;
+        height: 3px;
+        background: var(--blue);
+        margin-right: 10px;
+        vertical-align: middle;
+      }
+      .checks li {
+        margin-top: 8px;
+      }
+      .checks li::before {
+        content: "✓";
+        color: var(--blue);
+        font-weight: 800;
+        margin-right: 10px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--blue);
         font-weight: 600;
+        margin-top: 18px;
       }
-      dd {
-        color: var(--mute);
+      .cost {
+        margin-bottom: 16px;
       }
-      footer {
-        padding: 32px 0;
-        color: var(--mute);
-        font-size: 0.9rem;
+      .cost p {
+        display: grid;
+        grid-template-columns: 110px 1fr 50px;
+        gap: 12px;
+        align-items: center;
+        margin-top: 12px;
       }
-      @media (max-width: 760px) {
-        nav div {
+      .cost b {
+        font-size: 1.4rem;
+      }
+      .meter {
+        height: 14px;
+        border-radius: 9px;
+        background: var(--mute);
+        width: 0;
+        transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .seen .meter {
+        width: var(--v);
+      }
+      .after {
+        background: var(--blue);
+      }
+      .three {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+        align-items: center;
+      }
+      .three .card {
+        align-self: stretch;
+      }
+      .three h3 {
+        margin: 8px 0;
+      }
+      .side {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .tiles li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+      .tiles .ic,
+      .tiles b {
+        width: 26px;
+        height: 26px;
+        color: var(--blue);
+        text-align: center;
+      }
+      .iit {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+      }
+      .iit > b {
+        font-size: 2.6rem;
+        color: var(--blue);
+      }
+      .cta {
+        margin: 48px auto;
+        background: linear-gradient(120deg, var(--card) 55%, var(--glow));
+      }
+      footer .bar {
+        flex-wrap: wrap;
+        height: auto;
+        padding-bottom: 32px;
+      }
+      .rv {
+        opacity: 0;
+        translate: 0 24px;
+        transition:
+          opacity 0.7s,
+          translate 0.7s;
+      }
+      .rv.seen {
+        opacity: 1;
+        translate: none;
+      }
+      @media (max-width: 860px) {
+        .links {
           display: none;
         }
-        header {
-          grid-template-columns: 1fr;
-          padding: 44px 0;
-          gap: 32px;
-        }
-        .photo {
-          max-width: 220px;
-          order: -1;
-        }
-        .flow {
+        .grid,
+        .side,
+        .three {
           grid-template-columns: 1fr;
         }
-        .pipe {
-          width: 3px;
-          height: 40px;
-          margin: auto;
-          background: var(--mint);
-          animation: none;
+        .tiles {
+          grid-template-columns: 1fr 1fr;
         }
-        .cols {
-          columns: 1;
-        }
-        .two,
-        dl div {
-          grid-template-columns: 1fr;
-          gap: 12px;
+        .iit {
+          flex-direction: column;
+          align-items: flex-start;
         }
       }
       @media (prefers-reduced-motion: reduce) {
         * {
           animation: none !important;
+          transition: none !important;
           scroll-behavior: auto !important;
         }
       }
+      .w {
+        max-width: 1360px;
+        padding: 0 clamp(20px, 5vw, 72px);
+      }
+      .grid,
+      .side,
+      .three {
+        align-items: start;
+      }
+      .hero .grid {
+        align-items: center;
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+      .visual {
+        align-self: end;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 16px;
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+      }
+      .row h3 {
+        font-size: 1rem;
+      }
+      .row .tiles {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 860px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+        .hero .grid {
+          grid-template-columns: 1fr;
+        }
+      }
 
-      .case,
-      #contact {
-        background: #0a0a0f;
-        color: #fff;
-        --card: #0a0a0f;
-        --ink: #fff;
-        --mute: #b8c0d4;
-        --line: #2a2f3d;
-        --mint: #6f9bff;
-        --blue: #6f9bff;
+      /* layout and responsive */
+      html,
+      body {
+        overflow-x: clip;
       }
-      #contact {
-        border: 0;
-        border-radius: 20px;
-        padding: 56px clamp(22px, 5vw, 56px);
-        margin-bottom: 24px;
+      .w {
+        width: 100%;
+        max-width: 1440px;
+        margin-inline: auto;
+        padding-inline: clamp(18px, 6vw, 96px);
       }
-      .two article {
-        border-top: 4px solid var(--blue);
-        transition:
-          transform 0.2s,
-          box-shadow 0.2s;
-      }
-      .two article:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 14px 32px #1d4ed822;
-      }
-      .btn {
-        transition: transform 0.15s;
-      }
-      .btn:hover {
-        transform: translateY(-2px);
-      }
-      nav a.on {
-        color: var(--blue);
-      }
-      @media (max-width: 760px) {
-      }
-      .next {
-        margin-top: 20px;
-        padding: 28px;
-        border: 2px dashed var(--blue);
-        border-radius: 16px;
-      }
-      main > header {
-        padding-top: 64px;
+      .grid > *,
+      .side > *,
+      .three > *,
+      .row > * {
+        min-width: 0;
       }
       nav {
-        border-bottom: 0;
+        border: 0;
+        background: var(--bg);
+        backdrop-filter: none;
       }
       .edge {
         position: absolute;
-        top: calc(100% - 1px);
         left: 0;
+        top: calc(100% - 1px);
         width: 100%;
-        height: 48px;
+        height: clamp(22px, 3vw, 40px);
         pointer-events: none;
       }
-      .edge .fill {
+      .edge .f {
         fill: var(--bg);
       }
-      .edge .line {
+      .edge .l {
         fill: none;
         stroke: var(--blue);
         stroke-width: 3;
         vector-effect: non-scaling-stroke;
       }
-      section {
-        scroll-margin-top: 100px;
-      }
-      :root[data-theme="dark"] {
-        --bg: #070b16;
-        --card: #0f1628;
-        --ink: #f2f5ff;
-        --mute: #a7b1c9;
-        --line: #232e4a;
-        --blue: #6f9bff;
-        --mint: #6f9bff;
-        color-scheme: dark;
-      }
-      .case {
-        border: 1px solid #2a2f3d;
-      }
-      #theme {
-        font:
-          600 0.85rem "IBM Plex Sans",
-          sans-serif;
-        color: var(--ink);
-        background: none;
-        border: 1px solid var(--line);
-        border-radius: 99px;
-        padding: 7px 14px;
-        cursor: pointer;
-      }
-      nav .w > div {
+      #menu {
+        display: none;
         margin-left: auto;
       }
-      main > header.hero {
-        grid-template-columns: 400px 1fr;
-        gap: 64px;
-        padding-top: 80px;
+      h1 {
+        font-size: clamp(2.4rem, min(11vw, 6.4vw + 1rem), 5.5rem);
+        overflow-wrap: anywhere;
       }
-      .stage {
-        position: relative;
-        perspective: 900px;
-        padding-left: 70px;
+      .hero .grid {
+        min-height: min(680px, calc(100svh - 72px));
+        padding-block: 56px 40px;
+        align-items: center;
+        gap: clamp(28px, 5vw, 80px);
       }
-      .card3d {
-        transform: rotateY(14deg);
-        border: 2px solid var(--blue);
-        border-radius: 22px;
-        padding: 10px;
-        background: linear-gradient(145deg, #1d4ed855, #1d4ed808);
-        box-shadow: -18px 24px 50px #1d4ed855;
-        transition: transform 0.4s;
+      .hero .text {
+        padding: 0;
       }
-      .card3d:hover {
-        transform: rotateY(0);
-      }
-      .card3d .photo {
-        display: block;
-        max-width: none;
+      .visual {
+        align-self: center;
+        justify-self: end;
         width: 100%;
+        max-width: min(430px, 62svh);
+      }
+      .visual::before {
+        display: none;
+      }
+      .visual img {
+        mask: none;
+        width: 100%;
+        max-width: none;
         aspect-ratio: 4/5;
-        border-radius: 14px;
-        order: 0;
-      }
-      .chip {
-        position: absolute;
-        left: 0;
-        width: 92px;
-        padding: 14px 0;
-        text-align: center;
-        font-weight: 600;
-        font-size: 0.85rem;
-        background: var(--card);
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 28px;
         border: 1px solid var(--line);
-        border-radius: 14px;
-        box-shadow: 0 10px 24px #0004;
+        box-shadow: 0 30px 70px var(--glow);
       }
-      .c1 {
-        top: 12%;
+      .place {
+        right: auto;
+        left: -18px;
+        bottom: 24px;
       }
-      .c2 {
-        top: 42%;
+      section {
+        padding-block: clamp(44px, 6vw, 88px);
       }
-      .c3 {
-        top: 72%;
-      }
-      .hello {
-        display: inline-block;
-        border: 1px solid var(--blue);
-        border-radius: 99px;
-        padding: 4px 16px;
-        margin-bottom: 16px;
-      }
-      .hero h1 {
-        font-size: clamp(2.8rem, 7vw, 5rem);
-      }
-      .verbs {
-        display: flex;
-        gap: 28px;
-        padding: 0 0 0 4px;
-        margin-bottom: 14px;
-        font-weight: 500;
-      }
-      .verbs li::marker {
-        color: var(--blue);
-      }
-      .verbs li:first-child {
-        list-style: none;
-        margin-right: -8px;
+      @media (max-width: 1100px) {
+        .three {
+          grid-template-columns: 1fr 1fr;
+        }
+        .three > div:first-child {
+          grid-column: 1/-1;
+        }
+        .tiles {
+          grid-template-columns: repeat(3, 1fr);
+        }
       }
       @media (max-width: 860px) {
-        main > header.hero {
+        #menu {
+          display: block;
+        }
+        nav .links {
+          display: none;
+          position: absolute;
+          top: 72px;
+          left: 0;
+          right: 0;
+          z-index: 2;
+          flex-direction: column;
+          gap: 14px;
+          padding: 18px 24px 24px;
+          background: var(--card);
+          border-block: 1px solid var(--line);
+        }
+        nav.open .links {
+          display: flex;
+        }
+        nav.open .edge {
+          display: none;
+        }
+        .hero .grid {
           grid-template-columns: 1fr;
-          gap: 36px;
+          min-height: 0;
         }
-        .stage {
+        .visual {
           order: -1;
+          justify-self: center;
+          max-width: 340px;
+        }
+        .three {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .btn {
+          display: block;
           width: 100%;
-          max-width: 360px;
-          margin: auto;
+          margin-right: 0;
+          text-align: center;
+          overflow-wrap: anywhere;
+        }
+        .place {
+          left: 8px;
+          bottom: 8px;
+        }
+        .icons {
+          gap: 18px;
+        }
+        .ic {
+          width: 30px;
+          height: 30px;
+        }
+        .cost p {
+          grid-template-columns: 92px 1fr 42px;
+          gap: 8px;
+        }
+        .card {
+          padding: 18px;
         }
       }
-      .chip {
-        width: 72px;
-        height: 72px;
-        padding: 0;
-        display: grid;
-        place-items: center;
-        background: #fff;
-        animation: float 6s ease-in-out infinite;
+      button {
+        white-space: nowrap;
       }
-      .c2 {
-        animation-delay: -2s;
-      }
-      .c3 {
-        animation-delay: -4s;
-      }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(-6px);
+      @media (max-width: 480px) {
+        button {
+          padding: 8px 11px;
+          font-size: 0.78rem;
         }
-        50% {
-          transform: translateY(6px);
+        .logo {
+          font-size: 1rem;
         }
-      }
-      .card3d {
-        transition:
-          transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .hero > div:last-child {
-        animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-      .stage {
-        animation: rise 0.9s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(18px);
+        .place {
+          padding: 8px 12px;
+          font-size: 0.85rem;
         }
-      }
-      body,
-      nav,
-      .two article,
-      .edge .fill {
-        transition:
-          background-color 0.4s,
-          color 0.4s,
-          fill 0.4s,
-          transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.4s;
-      }
-      .btn {
-        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .stage {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 28px 20px;
-        padding-left: 0;
-      }
-      .stage .card3d {
-        width: 100%;
-        max-width: 340px;
-      }
-      .stage .chip {
-        position: static;
       }
     </style>
   </head>
   <body>
     <nav>
-      <div class="w" style="display: flex">
-        <b>Yaalenthren</b>
-        <div>
-          <a href="#work">Experience</a><a href="#projects">Projects</a
-          ><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <div class="w bar">
+        <a class="logo" href="#home"><i>Y</i>Yaalenthren</a>
+        <div class="links">
+          <a href="#home">Home</a><a href="#experience">Experience</a
+          ><a href="#skills">Skills</a><a href="#projects">Projects</a
+          ><a href="#contact">Contact</a>
         </div>
-        <button id="theme" type="button">Dark mode</button>
+        <button id="menu" type="button" aria-label="Menu" aria-expanded="false">
+          ☰
+        </button>
+        <button id="theme" type="button">☀ Light mode</button>
       </div>
       <svg
         class="edge"
-        viewBox="0 0 1440 48"
+        viewBox="0 0 1440 40"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
         <path
-          class="fill"
-          d="M0 0 H1440 V18 C1200 -2 1000 46 720 34 C440 22 260 0 0 30 Z"
+          class="f"
+          d="M0 0H1440V14C1200-2 1000 38 720 28C440 18 260 0 0 25Z"
         />
-        <path
-          class="line"
-          d="M0 30 C260 0 440 22 720 34 C1000 46 1200 -2 1440 18"
-        />
+        <path class="l" d="M0 25C260 0 440 18 720 28C1000 38 1200-2 1440 14" />
       </svg>
     </nav>
-
-    <main class="w">
-      <header class="hero">
-        <div class="stage">
-          <div class="card3d">
-            <img
-              class="photo"
-              src="JPEG 4078.png"
-              alt="Yaalenthren Pathmanathan"
-            />
-          </div>
-          <span class="chip c1"
-            ><img
-              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
-              alt="AWS"
-              width="44"
-              height="44" /></span
-          ><span class="chip c2"
-            ><img
-              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/docker/docker-original.svg"
-              alt="Docker"
-              width="44"
-              height="44" /></span
-          ><span class="chip c3"
-            ><img
-              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/terraform/terraform-original.svg"
-              alt="Terraform"
-              width="44"
-              height="44"
-          /></span>
-        </div>
-        <div>
-          <p class="hello">Hello, I’m</p>
-          <h1>Yaalenthren</h1>
-          <h2>Pathmanathan</h2>
-          <p class="role">Cloud &amp; DevOps Engineer</p>
+    <header class="hero" id="home">
+      <div class="w grid">
+        <div class="text">
+          <p class="mute">Hello, I’m 👋</p>
+          <h1>Yaalen<span>thren</span><small>Pathmanathan</small></h1>
+          <p>Cloud &amp; DevOps Engineer</p>
           <ul class="verbs">
             <li>Automate</li>
             <li>Deploy</li>
             <li>Scale</li>
           </ul>
-          <p class="lead">
+          <p class="mute">
             I work on AWS production infrastructure as a DevOps intern at
             CeylonX, and led an ERP platform’s move from DigitalOcean to AWS.
           </p>
-          <div class="btns">
-            <a class="btn fill" href="#work">View my portfolio</a>
-            <a class="btn" href="mailto:yalenthren2003@gmail.com">Email me</a>
+          <a class="btn fill" href="#projects">View my portfolio →</a
+          ><a class="btn" href="mailto:yalenthren2003@gmail.com">✉ Email me</a>
+          <div class="icons">
+            <img
+              class="ic mono"
+              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
+              alt="AWS"
+              title="AWS"
+            /><img
+              class="ic"
+              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/docker/docker-original.svg"
+              alt="Docker"
+              title="Docker"
+            /><img
+              class="ic"
+              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/terraform/terraform-original.svg"
+              alt="Terraform"
+              title="Terraform"
+            /><img
+              class="ic"
+              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/kubernetes/kubernetes-plain.svg"
+              alt="Kubernetes"
+              title="Kubernetes"
+            /><img
+              class="ic mono"
+              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/github/github-original.svg"
+              alt="GitHub"
+              title="GitHub"
+            /><img
+              class="ic"
+              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linux/linux-original.svg"
+              alt="Linux"
+              title="Linux"
+            />
           </div>
         </div>
-      </header>
-
-      <section id="work">
-        <h2>Experience</h2>
-        <div class="case">
-          <h3>Intern DevOps Engineer, CeylonX Corporation</h3>
-          <p class="tools">July 2026 to present</p>
-          <p>
-            Led the migration of an ERP platform (8 microservices, 8 frontend
-            apps), from ECS architecture design to production go-live.
-          </p>
-          <div class="flow">
-            <div class="node">
-              <span>After migration, daily AWS cost</span><b class="big">$22</b
-              ><span>before tuning</span>
+        <div class="visual">
+          <img src="JPEG 4078.png" alt="Yaalenthren Pathmanathan" />
+          <div class="place">
+            <small class="mute">📍 Based in</small><br /><b
+              >Colombo, Sri Lanka</b
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="experience">
+        <div class="w grid rv">
+          <div>
+            <p class="eye">Experience</p>
+            <h2>Intern DevOps Engineer,<br />CeylonX Corporation</h2>
+            <p class="mute">July 2026 – present</p>
+            <p>
+              Led the migration of an ERP platform (8 microservices, 8 frontend
+              apps) from ECS architecture design to production go-live.
+            </p>
+            <ul class="checks">
+              <li>
+                Wrote the AWS infrastructure in Terraform (VPC, RDS, ALB, IAM)
+              </li>
+              <li>Tested the deployment with a Playwright crawler</li>
+              <li>
+                Fixed Terraform state drift and ECS ENI placement failures
+              </li>
+              <li>
+                Wrote a Python script for one-command, per-service AWS cost
+                breakdowns
+              </li>
+            </ul>
+            <details>
+              <summary>Learn more about my experience</summary>
+              <ul class="checks">
+                <li>
+                  Built GitHub Actions CI/CD with AWS OIDC, Trivy and tfsec
+                  scans
+                </li>
+                <li>Moved hardcoded secrets into AWS Secrets Manager</li>
+                <li>
+                  Deployed React frontends to S3 and CloudFront with a separate
+                  OIDC role
+                </li>
+                <li>
+                  Fixed API gateway rate-limit errors and a security group bug
+                  blocking a production server’s outbound access
+                </li>
+                <li>
+                  Replaced a manual database import with a Bash script using SSM
+                  Parameter Store
+                </li>
+              </ul>
+            </details>
+          </div>
+          <div>
+            <div class="card cost">
+              <b>36% lower daily AWS cost</b>
+              <p>
+                Before tuning<span class="meter" style="--v: 100%"></span
+                ><b>$22</b>
+              </p>
+              <p>
+                After tuning<span class="meter after" style="--v: 64%"></span
+                ><b>$14</b>
+              </p>
+              <small class="mute"
+                >Right-sized instances, turned off Container Insights, upgraded
+                RDS to MySQL 8.4.</small
+              >
             </div>
-            <div class="pipe" aria-hidden="true"></div>
-            <div class="node new">
-              <span>A few days into production</span><b class="big">$14</b
-              ><span>36% lower per day</span>
+            <div class="card">
+              <b>⚡ Upcoming project: CeylonX</b>
+              <p>EV charging station management system</p>
+              <small class="mute"
+                >Prepared the AWS cost estimate for a Central Management System
+                (CMS) for EV charging stations, planned against a $350 monthly
+                budget.</small
+              >
             </div>
           </div>
-          <p style="margin-bottom: 24px">
-            The savings came from right-sizing instances, turning off Container
-            Insights and upgrading RDS to MySQL 8.4 to avoid Extended Support
-            fees.
-          </p>
-          <ul class="cols">
-            <li>
-              Wrote the infrastructure in Terraform: VPC across 2 AZs, RDS
-              MySQL, ALBs and IAM.
-            </li>
-            <li>
-              Built GitHub Actions workflows with AWS OIDC (no stored keys),
-              plus Trivy and tfsec scans that block vulnerable images and
-              Terraform code.
-            </li>
-            <li>
-              Moved hardcoded DB, JWT, Firebase and SMTP secrets into AWS
-              Secrets Manager.
-            </li>
-            <li>
-              Deployed React frontends to S3 and CloudFront under one domain,
-              with a separate OIDC role.
-            </li>
-            <li>
-              Tested the deployment with a Playwright crawler and fixed API
-              gateway rate-limit errors.
-            </li>
-            <li>
-              Fixed Terraform state drift, ECS ENI placement failures and a
-              security group bug that cut off a production server’s outbound
-              access.
-            </li>
-            <li>
-              Wrote a Python script for one-command, per-service AWS cost
-              breakdowns used in management reporting.
-            </li>
-            <li>
-              Replaced a manual database import with a Bash script using SSM
-              Parameter Store.
-            </li>
-          </ul>
-        </div>
-        <div class="next">
-          <p class="tools">Upcoming project at CeylonX</p>
-          <h3>EV charging station management system</h3>
-          <p>
-            Prepared the AWS cost estimate for a Central Management System (CMS)
-            for EV charging stations, planned against a $350 monthly budget.
-          </p>
         </div>
       </section>
-
       <section id="projects">
-        <h2>Personal projects</h2>
-        <div class="two">
-          <article>
+        <div class="w three rv">
+          <div>
+            <p class="eye">Personal projects</p>
+            <h2>Projects that showcase my skills</h2>
+            <p class="mute">Hands-on builds in DevOps and cloud.</p>
+            <a
+              class="btn"
+              href="https://github.com/yaalenthren"
+              target="_blank"
+              rel="noopener"
+              >View all on GitHub →</a
+            >
+          </div>
+          <article class="card">
+            <img
+              class="ic mono"
+              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/github/github-original.svg"
+              alt="GitHub"
+              title="GitHub"
+            />
             <h3>AI-augmented DevSecOps pipeline</h3>
-            <p>
-              GitHub Actions pipeline where Trivy blocks vulnerable container
-              and dependency builds before production. A scikit-learn model
-              reads CI logs to predict failures, with a 70% confidence threshold
-              to cut false positives.
+            <p class="mute">
+              GitHub Actions with Trivy scans that block vulnerable builds, plus
+              a scikit-learn failure predictor with a 70% confidence threshold.
             </p>
-            <p class="tools">GitHub Actions, Trivy, scikit-learn</p>
             <a
               href="https://github.com/yaalenthren/ai-devsecops-pipeline"
               target="_blank"
               rel="noopener"
-              >View pipeline code</a
+              >View project →</a
             >
           </article>
-          <article>
+          <article class="card">
+            <img
+              class="ic"
+              src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/kubernetes/kubernetes-plain.svg"
+              alt="Kubernetes"
+              title="Kubernetes"
+            />
             <h3>GitOps Kubernetes deployments</h3>
-            <p>
-              Git commits trigger deployments to dev and prod. ArgoCD
-              self-healing and automated sync keep the cluster matching Git.
+            <p class="mute">
+              Git commits deploy to dev and prod through ArgoCD, with
+              self-healing and automated sync.
             </p>
-            <p class="tools">ArgoCD, GitHub Actions, Kubernetes</p>
             <a
               href="https://github.com/yaalenthren/gitops-argocd"
               target="_blank"
               rel="noopener"
-              >View GitOps code</a
+              >View project →</a
             >
           </article>
         </div>
       </section>
-
       <section id="skills">
-        <h2>Skills</h2>
-        <dl>
-          <div>
-            <dt>AWS</dt>
-            <dd>
-              EC2, ECS, ECR, EKS, S3, CloudFront, RDS, VPC, IAM, ALB, NAT
-              Gateway, ACM, CloudWatch, CloudTrail, AWS Config, SSM, Secrets
-              Manager, Cost Explorer, DNS
-            </dd>
+        <div class="w rv">
+          <p class="eye">Skills</p>
+          <h2>Tools I work with</h2>
+          <div class="row">
+            <h3>Cloud</h3>
+            <ul class="tiles">
+              <li>
+                <img
+                  class="ic mono"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
+                  alt=""
+                />AWS
+              </li>
+              <li>EC2 · ECS · EKS</li>
+              <li>S3 · CloudFront</li>
+              <li>RDS · VPC · IAM</li>
+            </ul>
           </div>
-          <div>
-            <dt>Containers</dt>
-            <dd>
-              Docker, Kubernetes (Pods, Services, Namespaces, Deployments)
-            </dd>
+          <div class="row">
+            <h3>Containers</h3>
+            <ul class="tiles">
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/docker/docker-original.svg"
+                  alt=""
+                />Docker
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/kubernetes/kubernetes-plain.svg"
+                  alt=""
+                />Kubernetes
+              </li>
+            </ul>
           </div>
-          <div>
-            <dt>DevOps tools</dt>
-            <dd>
-              Terraform, GitHub Actions (OIDC), CI/CD, ArgoCD, GitOps, Ansible,
-              Git
-            </dd>
+          <div class="row">
+            <h3>DevOps</h3>
+            <ul class="tiles">
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/terraform/terraform-original.svg"
+                  alt=""
+                />Terraform
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/githubactions/githubactions-original.svg"
+                  alt=""
+                />GitHub Actions
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/argocd/argocd-original.svg"
+                  alt=""
+                />ArgoCD
+              </li>
+              <li>
+                <img
+                  class="ic mono"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/ansible/ansible-original.svg"
+                  alt=""
+                />Ansible
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/git/git-original.svg"
+                  alt=""
+                />Git
+              </li>
+              <li>
+                <img
+                  class="ic mono"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/github/github-original.svg"
+                  alt=""
+                />GitHub
+              </li>
+            </ul>
           </div>
-          <div>
-            <dt>Security</dt>
-            <dd>
-              Trivy, tfsec, OIDC keyless authentication, Secrets Manager, IAM
-              least privilege, vulnerability scanning
-            </dd>
+          <div class="row">
+            <h3>Monitoring</h3>
+            <ul class="tiles">
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/prometheus/prometheus-original.svg"
+                  alt=""
+                />Prometheus
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/grafana/grafana-original.svg"
+                  alt=""
+                />Grafana
+              </li>
+              <li>CloudWatch</li>
+            </ul>
           </div>
-          <div>
-            <dt>Monitoring</dt>
-            <dd>Prometheus, Grafana, CloudWatch</dd>
+          <div class="row">
+            <h3>Security</h3>
+            <ul class="tiles">
+              <li>Trivy</li>
+              <li>tfsec</li>
+              <li>Secrets Manager</li>
+              <li>OIDC</li>
+            </ul>
           </div>
-          <div>
-            <dt>Languages</dt>
-            <dd>Python, Bash, SQL</dd>
+          <div class="row">
+            <h3>Code and data</h3>
+            <ul class="tiles">
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/python/python-original.svg"
+                  alt=""
+                />Python
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/bash/bash-original.svg"
+                  alt=""
+                />Bash
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/mysql/mysql-original.svg"
+                  alt=""
+                />MySQL
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/fastapi/fastapi-original.svg"
+                  alt=""
+                />FastAPI
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linux/linux-original.svg"
+                  alt=""
+                />Linux
+              </li>
+              <li>
+                <img
+                  class="ic"
+                  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/ubuntu/ubuntu-original.svg"
+                  alt=""
+                />Ubuntu
+              </li>
+            </ul>
           </div>
-          <div>
-            <dt>Databases and more</dt>
-            <dd>
-              MySQL (migrations, imports, RDS administration), FastAPI, REST
-              APIs, Linux (Ubuntu)
-            </dd>
-          </div>
-        </dl>
+        </div>
       </section>
-
       <section id="education">
-        <h2>Education</h2>
-        <h3>BSc (Hons) Computer Science</h3>
-        <p>
-          Informatics Institute of Technology (IIT), affiliated with the
-          University of Westminster, UK. Part-time, 2024 to present.
-        </p>
-        <h3 style="margin-top: 28px">
-          AWS Certified Solutions Architect – Associate
-        </h3>
-        <p>In progress.</p>
+        <div class="w side rv">
+          <div>
+            <p class="eye">Education</p>
+            <h2>My academic background</h2>
+            <p class="mute">A foundation in Computer Science.</p>
+          </div>
+          <div class="card iit">
+            <b>IIT</b>
+            <div>
+              <h3>BSc (Hons) Computer Science</h3>
+              <p class="mute">
+                Informatics Institute of Technology, affiliated with the
+                University of Westminster, UK. Part-time, 2024 to present.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
-
-      <section id="contact">
-        <h2>Get in touch</h2>
-        <p class="lead">
-          Open to full-time DevOps and cloud engineering roles. Based in
-          Colombo, Sri Lanka.
-        </p>
-        <div class="btns">
-          <a class="btn fill" href="mailto:yalenthren2003@gmail.com"
-            >yalenthren2003@gmail.com</a
-          >
-          <a class="btn" href="tel:+94764723928">+94 76 472 3928</a>
-          <a
+      <section id="certifications">
+        <div class="w side rv">
+          <div>
+            <p class="eye">Certifications</p>
+            <h2>My certifications</h2>
+          </div>
+          <div class="card">
+            <h3>AWS Certified Solutions Architect – Associate</h3>
+            <p class="mute">In progress</p>
+          </div>
+        </div>
+      </section>
+      <div id="contact" class="w">
+        <div class="card cta rv">
+          <h2>Let’s build something great together</h2>
+          <p class="mute">
+            Open to full-time DevOps and cloud engineering roles.
+          </p>
+          <a class="btn" href="mailto:yalenthren2003@gmail.com"
+            >✉ yalenthren2003@gmail.com</a
+          ><a class="btn" href="tel:+94764723928">✆ +94 76 472 3928</a
+          ><a
             class="btn"
             href="https://www.linkedin.com/in/yaalenthren"
             target="_blank"
             rel="noopener"
-            >LinkedIn</a
+            >in LinkedIn</a
           >
         </div>
-      </section>
+      </div>
     </main>
-    <footer class="w">© 2026 Yaalenthren Pathmanathan</footer>
-    <script>
-      const links = document.querySelectorAll("nav a");
-      const spy = new IntersectionObserver(
-        (es) =>
-          es.forEach((e) => {
-            if (e.isIntersecting)
-              links.forEach((a) =>
-                a.classList.toggle("on", a.hash === "#" + e.target.id),
-              );
-          }),
-        { rootMargin: "-40% 0px -55% 0px" },
-      );
-      document.querySelectorAll("section").forEach((x) => spy.observe(x));
-    </script>
+    <footer>
+      <div class="w bar">
+        <a class="logo" href="#home"><i>Y</i>Yaalenthren</a>
+        <div class="links">
+          <a href="#home">Home</a><a href="#experience">Experience</a
+          ><a href="#skills">Skills</a><a href="#projects">Projects</a
+          ><a href="#contact">Contact</a>
+        </div>
+        <small class="mute">© 2026 Yaalenthren</small
+        ><a href="#home" aria-label="Back to top">↑ Top</a>
+      </div>
+    </footer>
     <script>
       const root = document.documentElement,
-        toggle = document.getElementById("theme");
-      function setTheme(t) {
+        btn = document.getElementById("theme");
+      function set(t) {
         root.dataset.theme = t;
-        toggle.textContent = t === "dark" ? "Light mode" : "Dark mode";
+        btn.textContent = t === "dark" ? "☀ Light mode" : "☾ Dark mode";
       }
-      let saved = null;
       try {
-        saved = localStorage.getItem("theme");
+        set(localStorage.getItem("theme") || "dark");
       } catch (e) {}
-      setTheme(
-        saved ||
-          (matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light"),
-      );
-      toggle.onclick = () => {
-        setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+      btn.onclick = () => {
+        set(root.dataset.theme === "dark" ? "light" : "dark");
         try {
           localStorage.setItem("theme", root.dataset.theme);
         } catch (e) {}
       };
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("seen");
+          }),
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".rv").forEach((x) => io.observe(x));
+      const spy = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting)
+              document
+                .querySelectorAll("nav .links a")
+                .forEach((a) =>
+                  a.classList.toggle("on", a.hash === "#" + e.target.id),
+                );
+          }),
+        { rootMargin: "-40% 0px -55% 0px" },
+      );
+      document
+        .querySelectorAll("#home,section,#contact")
+        .forEach((x) => spy.observe(x));
+    </script>
+    <script>
+      const nv = document.querySelector("nav"),
+        mb = document.getElementById("menu");
+      function openMenu(o) {
+        nv.classList.toggle("open", o);
+        mb.setAttribute("aria-expanded", o);
+      }
+      mb.onclick = () => openMenu(!nv.classList.contains("open"));
+      nv.querySelectorAll(".links a").forEach((a) =>
+        a.addEventListener("click", () => openMenu(false)),
+      );
     </script>
   </body>
 </html>
