@@ -632,9 +632,198 @@
           font-size: 0.85rem;
         }
       }
+
+      /* extra motion */
+      @keyframes up {
+        from {
+          opacity: 0;
+          translate: 0 22px;
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          scale: 0.6;
+        }
+      }
+      @keyframes bob {
+        50% {
+          translate: 0 -7px;
+        }
+      }
+      @keyframes drift {
+        50% {
+          translate: -40px 0;
+        }
+      }
+      @keyframes wave {
+        50% {
+          transform: scaleY(1.25);
+        }
+      }
+      @keyframes shine {
+        0%,
+        60% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
+      }
+      .text > * {
+        animation: up 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      }
+      .icons .ic {
+        animation:
+          pop 0.5s backwards,
+          bob 4s ease-in-out infinite;
+      }
+      .visual {
+        animation: up 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      }
+      .visual img {
+        animation: bob 7s ease-in-out infinite;
+      }
+      .hero::before {
+        animation: drift 12s ease-in-out infinite;
+      }
+      .edge path {
+        transform-origin: top;
+        animation: wave 6s ease-in-out infinite;
+      }
+      .fill {
+        background-image: linear-gradient(
+          110deg,
+          transparent 35%,
+          #fff5 50%,
+          transparent 65%
+        );
+        background-size: 250% 100%;
+        animation: shine 4s linear infinite;
+      }
+      .seen .tiles li,
+      .seen .checks li {
+        animation: up 0.6s backwards;
+      }
+      .tiles li {
+        transition:
+          transform 0.3s,
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .tiles li:hover {
+        transform: translateY(-4px);
+        border-color: var(--blue);
+        box-shadow: 0 10px 24px var(--glow);
+      }
+      .tiles .ic {
+        transition: transform 0.35s;
+      }
+      .tiles li:hover .ic {
+        transform: scale(1.2) rotate(-8deg);
+      }
+      .card .ic {
+        transition: transform 0.5s;
+      }
+      .card:hover .ic {
+        transform: rotate(12deg) scale(1.15);
+      }
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 100%;
+        background: var(--blue);
+        transform-origin: left;
+        transform: scaleX(0);
+        z-index: 20;
+      }
+      .text > :nth-child(1) {
+        animation-delay: 0.09s;
+      }
+      .icons > :nth-child(1) {
+        animation-delay: 0.68s, 0.35s;
+      }
+      .text > :nth-child(2) {
+        animation-delay: 0.18s;
+      }
+      .icons > :nth-child(2) {
+        animation-delay: 0.76s, 0.7s;
+      }
+      .text > :nth-child(3) {
+        animation-delay: 0.27s;
+      }
+      .icons > :nth-child(3) {
+        animation-delay: 0.84s, 1.05s;
+      }
+      .text > :nth-child(4) {
+        animation-delay: 0.36s;
+      }
+      .icons > :nth-child(4) {
+        animation-delay: 0.92s, 1.4s;
+      }
+      .text > :nth-child(5) {
+        animation-delay: 0.45s;
+      }
+      .icons > :nth-child(5) {
+        animation-delay: 1s, 1.75s;
+      }
+      .text > :nth-child(6) {
+        animation-delay: 0.54s;
+      }
+      .icons > :nth-child(6) {
+        animation-delay: 1.08s, 2.1s;
+      }
+      .text > :nth-child(7) {
+        animation-delay: 0.63s;
+      }
+      .icons > :nth-child(7) {
+        animation-delay: 1.16s, 2.45s;
+      }
+      .seen .tiles li:nth-child(1),
+      .seen .checks li:nth-child(1) {
+        animation-delay: 0.08s;
+      }
+      .seen .tiles li:nth-child(2),
+      .seen .checks li:nth-child(2) {
+        animation-delay: 0.16s;
+      }
+      .seen .tiles li:nth-child(3),
+      .seen .checks li:nth-child(3) {
+        animation-delay: 0.24s;
+      }
+      .seen .tiles li:nth-child(4),
+      .seen .checks li:nth-child(4) {
+        animation-delay: 0.32s;
+      }
+      .seen .tiles li:nth-child(5),
+      .seen .checks li:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+      .seen .tiles li:nth-child(6),
+      .seen .checks li:nth-child(6) {
+        animation-delay: 0.48s;
+      }
+      .seen .tiles li:nth-child(7),
+      .seen .checks li:nth-child(7) {
+        animation-delay: 0.56s;
+      }
+      .seen .tiles li:nth-child(8),
+      .seen .checks li:nth-child(8) {
+        animation-delay: 0.64s;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
     </style>
   </head>
   <body>
+    <div id="progress"></div>
     <nav>
       <div class="w bar">
         <a class="logo" href="#home"><i>Y</i>Yaalenthren</a>
@@ -1126,6 +1315,17 @@
       mb.onclick = () => openMenu(!nv.classList.contains("open"));
       nv.querySelectorAll(".links a").forEach((a) =>
         a.addEventListener("click", () => openMenu(false)),
+      );
+    </script>
+    <script>
+      const bar = document.getElementById("progress");
+      addEventListener(
+        "scroll",
+        () => {
+          const m = document.documentElement.scrollHeight - innerHeight;
+          bar.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`;
+        },
+        { passive: true },
       );
     </script>
   </body>
